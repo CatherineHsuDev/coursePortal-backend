@@ -9,6 +9,7 @@ const courseRoute = require("./routes").course;
 const passport = require("passport");
 require("./config/passport")(passport);
 const cors = require("cors");
+const { googleAuth } = require("./routes");
 // const path = require("path");
 const port = process.env.PORT || 4000;
 
@@ -31,6 +32,8 @@ app.use(cors());
 // http://localhost:8080/api/user
 // authRoute --> ./routes --> index.js --> auth: require("./auth") --> router.get("/testAPI", (req, res)
 app.use("/api/user", authRoute);
+
+app.use("/api/auth", googleAuth);
 
 // course route 應該被jwt保護
 // 如果request header內部沒有jwt，則request就會被視為是unauthorized
