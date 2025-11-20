@@ -28,7 +28,7 @@ router.post("/google", async (req, res) => {
     });
 
     const payload = ticket.getPayload(); // 這裡會有 email / name / picture / sub 等等
-    console.log("Google payload:", payload);
+    // console.log("Google payload:", payload);
 
     const email = payload.email;
     const name =
